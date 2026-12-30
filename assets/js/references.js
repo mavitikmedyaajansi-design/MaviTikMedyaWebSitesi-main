@@ -147,6 +147,60 @@ const DEFAULT_REFERENCES = {
             post: "Instagram Reels & Tanıtım Kurgusu"
         }
     },
+    "mekan-cekimi-2": {
+        title: "Adda • Mekan & Atmosfer Tanıtım Çekimi #1",
+        client: "Adda • Mekan Çekimleri",
+        badge: "Mekan Çekimi • Reels",
+        type: "video",
+        category: "mekan",
+        poster: "assets/images/referanslar/ref-mekan-2.jpg",
+        videoSrc: "assets/videos/adda1.mov",
+        desc: "Adda mekanının atmosferini, konseptini ve dinamik detaylarını öne çıkaran profesyonel dikey video prodüksiyonu.",
+        tags: ["Adda", "MekanÇekimi", "ReelsKurgu", "SosyalMedya"],
+        droneLabel: "Dinamik Çekim",
+        specs: {
+            drone: "El Tipi Gimbal & Stabilizasyon",
+            camera: "4K Dikey Video Sensörü",
+            resolution: "9:16 Dikey Reels",
+            post: "Renk Kurgusu & Ses Tasarımı"
+        }
+    },
+    "mekan-cekimi-3": {
+        title: "Adda • Mekan & Atmosfer Tanıtım Çekimi #2",
+        client: "Adda • Mekan Çekimleri",
+        badge: "Mekan Çekimi • Reels",
+        type: "video",
+        category: "mekan",
+        poster: "assets/images/referanslar/ref-mekan-1.jpg",
+        videoSrc: "assets/videos/adda2.mov",
+        desc: "Adda için hazırlanan iç mekan geçişleri, sunum estetiği ve sosyal medya odaklı ikinci mekan tanıtım prodüksiyonu.",
+        tags: ["Adda", "MekanÇekimi", "TanıtımFilmi", "SosyalMedya"],
+        droneLabel: "Dinamik Çekim",
+        specs: {
+            drone: "El Tipi Gimbal & Stabilizasyon",
+            camera: "4K Dikey Video Sensörü",
+            resolution: "9:16 Dikey Reels",
+            post: "Renk Kurgusu & Ses Tasarımı"
+        }
+    },
+    "mekan-cekimi-4": {
+        title: "Adda • Mekan & Atmosfer Tanıtım Çekimi #3",
+        client: "Adda • Mekan Çekimleri",
+        badge: "Mekan Çekimi • Reels",
+        type: "video",
+        category: "mekan",
+        poster: "assets/images/referanslar/ref-mekan-2.jpg",
+        videoSrc: "assets/videos/adda3.mov",
+        desc: "Adda mekanının enerjisini ve müşteri deneyimini yansıtan üçüncü seri profesyonel sosyal medya mekan çekimi.",
+        tags: ["Adda", "MekanÇekimi", "Atmosfer", "SosyalMedya"],
+        droneLabel: "Dinamik Çekim",
+        specs: {
+            drone: "El Tipi Gimbal & Stabilizasyon",
+            camera: "4K Dikey Video Sensörü",
+            resolution: "9:16 Dikey Reels",
+            post: "Renk Kurgusu & Ses Tasarımı"
+        }
+    },
     "urun-cekimi-1": {
         title: "Özel Tasarım Nargile & Ürün Çekimi",
         client: "Mavi Tik Medya Ajansı • Ürün Prodüksiyonu",

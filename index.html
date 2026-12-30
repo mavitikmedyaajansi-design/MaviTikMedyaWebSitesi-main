@@ -6221,6 +6221,18 @@ ${message}
                     try { localStorage.setItem("mavitik_custom_refs", JSON.stringify(MAVI_TIK_REFERENCES)); } catch(e){}
                 }
 
+                // Yeni eklenen varsayılan referansları (ör. adda1/2/3 mekan çekimleri) eksikse senkronize et
+                let addedNewRefs = false;
+                for (const [key, defVal] of Object.entries(DEFAULT_REFERENCES)) {
+                    if (!MAVI_TIK_REFERENCES[key]) {
+                        MAVI_TIK_REFERENCES[key] = JSON.parse(JSON.stringify(defVal));
+                        addedNewRefs = true;
+                    }
+                }
+                if (addedNewRefs) {
+                    try { localStorage.setItem("mavitik_custom_refs", JSON.stringify(MAVI_TIK_REFERENCES)); } catch(e){}
+                }
+
             } else {
                 MAVI_TIK_REFERENCES = JSON.parse(JSON.stringify(DEFAULT_REFERENCES));
             }

@@ -26,7 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let references = DEFAULT_REFERENCES;
         try {
             const saved = JSON.parse(localStorage.getItem('mavitik_custom_refs'));
-            if (saved && typeof saved === 'object' && !Array.isArray(saved)) references = saved;
+            if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+                references = Object.assign({}, DEFAULT_REFERENCES, saved);
+            }
         } catch {}
 
         return Object.values(references)
