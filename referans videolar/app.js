@@ -1,4 +1,4 @@
-﻿// ===== APP.JS - Mavi Tik Medya Video Galeri =====
+// ===== APP.JS - Mavi Tik Medya Video Galeri =====
 
 document.addEventListener('DOMContentLoaded', () => {
     const galleryGrid = document.getElementById('gallery-grid');
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         card.innerHTML = `
             <div class="card-thumbnail">
-                <video preload="none" muted playsinline></video>
+                <video src="${video.src}#t=0.5" preload="metadata" muted playsinline loop></video>
                 <div class="card-play-btn">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                         <polygon points="5 3 19 12 5 21 5 3"></polygon>
@@ -136,17 +136,20 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        // Hover video preview
+        // Video ilk karesi kapak olarak + hover önizleme
         const thumbVideo = card.querySelector('.card-thumbnail video');
-        thumbVideo.poster = video.poster;
+        thumbVideo.addEventListener('loadedmetadata', () => {
+            if (thumbVideo.currentTime < 0.1 && thumbVideo.duration > 0.5) {
+                thumbVideo.currentTime = 0.5;
+            }
+        }, { once: true });
         card.addEventListener('pointerenter', (event) => {
             if (event.pointerType !== 'mouse') return;
-            if (!thumbVideo.hasAttribute('src')) thumbVideo.src = video.src;
             thumbVideo.play().catch(() => {});
         });
         card.addEventListener('mouseleave', () => {
             thumbVideo.pause();
-            thumbVideo.currentTime = 0;
+            thumbVideo.currentTime = 0.5;
         });
 
         // Click to open modal

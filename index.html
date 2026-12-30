@@ -6336,8 +6336,7 @@ ${message}
                     else if (cat === 'icerik') { badgeIcon = 'fa-solid fa-clapperboard'; badgeCat = 'İçerik Çekimi'; }
 
                     const videoTag = data.videoSrc ? `
-                                <video class="ref-card-video-thumb" src="${data.videoSrc}#t=0.5" preload="none" muted playsinline loop></video>
-                                <img src="${posterImg}" alt="${data.title}" loading="lazy" class="ref-fallback-img" onerror="this.style.display='none'">
+                                <video class="ref-card-video-thumb" src="${data.videoSrc}#t=0.5" preload="metadata" muted playsinline loop></video>
                     ` : `<img src="${posterImg}" alt="${data.title}" loading="lazy">`;
 
                     html += `
@@ -6370,10 +6369,15 @@ ${message}
 
             grid.innerHTML = html;
 
-            // Video kartları hover önizleme efekti
+            // Video kartları kapak karesi & hover önizleme efekti
             grid.querySelectorAll('.ref-card').forEach(card => {
                 const vid = card.querySelector('video.ref-card-video-thumb');
                 if (vid) {
+                    vid.addEventListener('loadedmetadata', () => {
+                        if (vid.currentTime < 0.1 && vid.duration > 0.5) {
+                            vid.currentTime = 0.5;
+                        }
+                    }, { once: true });
                     card.addEventListener('pointerenter', (event) => {
                         if (event.pointerType !== 'mouse') return;
                         vid.play().catch(() => {});
